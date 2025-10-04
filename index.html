@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>animeslan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="logo">animeslan</h1>
+    <nav class="menu">
+      <button class="nav-btn active" data-route="inicio">Inicio</button>
+      <button class="nav-btn" data-route="anime">Anime</button>
+      <button class="nav-btn" data-route="historial">Historial</button>
+      <button class="nav-btn" data-route="config">Configuración</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="screen">Inicio</section>
+
+    <section id="anime" class="screen hidden">
+      <h2>Mis Carpetas de Anime</h2>
+      <div id="foldersContainer" class="folders"></div>
+    </section>
+
+    <section id="folderView" class="screen hidden">
+      <button id="backToFolders" class="back-btn">⬅ Volver</button>
+      <h2 id="folderTitle"></h2>
+
+      <div id="folderContent" class="folder-content">
+        <p>Esta carpeta está vacía por ahora.</p>
+      </div>
+    </section>
+
+    <section id="historial" class="screen hidden">Historial</section>
+
+    <section id="config" class="screen hidden">
+      <h2>Configuración</h2>
+
+      <div class="config-option">
+        <label for="theme">Tema:</label>
+        <select id="theme">
+          <option value="dark">🌙 Oscuro</option>
+          <option value="light">☀️ Claro</option>
+          <option value="purple">💜 Púrpura</option>
+          <option value="red">❤️ Rojo</option>
+          <option value="blue">💙 Azul</option>
+        </select>
+      </div>
+
+      <div class="config-option">
+        <label for="fontsize">Tamaño del texto:</label>
+        <input type="range" id="fontsize" min="14" max="22" value="16">
+        <span id="fontsize-value">16px</span>
+      </div>
+
+      <div class="config-option">
+        <label>
+          <input type="checkbox" id="animations" checked>
+          Activar animaciones
+        </label>
+      </div>
+
+      <div class="config-option">
+        <h3>Agregar Videos</h3>
+        <input type="text" id="videoUrl" placeholder="Pega el enlace del video (Dailymotion, YouTube, etc)">
+        <button id="addVideoBtn">Agregar Video</button>
+      </div>
+
+      <div class="config-option">
+        <h3>Gestión de carpetas</h3>
+        <input type="text" id="folderName" placeholder="Nombre de la carpeta">
+        <button id="createFolder">Crear carpeta</button>
+
+        <div id="folderListConfig" class="folder-list-config"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
